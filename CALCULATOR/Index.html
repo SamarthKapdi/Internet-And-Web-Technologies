@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+  <div class="header">
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="title">Advanced Calculator</div>
+      <div style="color:var(--muted);font-size:13px">Scientific • Converters • History</div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Primary tabs">
+      <button class="tab active" data-target="calcTab">Calculator</button>
+      <button class="tab" data-target="convTab">Converter</button>
+    </div>
+  </div>
+
+  <!-- LEFT: Calculator -->
+  <div class="card calculator" id="calcTab">
+    <div class="top-row">
+      <div style="width:100%">
+        <div class="display" id="displayWrap">
+          <div class="expr" id="expr">0</div>
+          <div class="result" id="res">0</div>
+        </div>
+      </div>
+
+      <!-- history icon/dropdown -->
+      <div class="history-dropdown" style="margin-left:10px">
+        <button id="historyBtn" class="icon-btn" title="History (click)">📜</button>
+        <div id="historyPanel" class="history-panel" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <strong>History</strong>
+            <div style="display:flex;gap:8px">
+              <button id="exportHist" class="icon-btn" title="Export">Export</button>
+              <button id="clearHist" class="icon-btn" title="Clear">Clear</button>
+            </div>
+          </div>
+          <div id="histList"></div>
+          <div id="noHist" style="color:var(--muted);padding:8px">No history yet</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" style="justify-content:space-between">
+      <div style="display:flex;gap:8px;flex:1">
+        <select id="angleMode" title="Angle mode">
+          <option value="deg">Deg</option>
+          <option value="rad">Rad</option>
+        </select>
+        <input id="exprInput" placeholder="Type expression (or use buttons)" style="flex:1" />
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="evalBtn" class="icon-btn">=</button>
+        <button id="allClear" class="icon-btn" title="Clear display">AC</button>
+      </div>
+    </div>
+
+    <!-- keypad -->
+    <div class="keys" aria-hidden="false">
+      <!-- numbers & ops -->
+      <button class="key" data-val="7">7</button>
+      <button class="key" data-val="8">8</button>
+      <button class="key" data-val="9">9</button>
+      <button class="key op" data-val="/">÷</button>
+
+      <button class="key" data-val="4">4</button>
+      <button class="key" data-val="5">5</button>
+      <button class="key" data-val="6">6</button>
+      <button class="key op" data-val="*">×</button>
+
+      <button class="key" data-val="1">1</button>
+      <button class="key" data-val="2">2</button>
+      <button class="key" data-val="3">3</button>
+      <button class="key op" data-val="-">−</button>
+
+      <button class="key" data-val="0">0</button>
+      <button class="key" data-val=".">.</button>
+      <button class="key equal" data-val="=">=</button>
+      <button class="key op" data-val="+">+</button>
+
+      <!-- scientific row -->
+      <button class="key small" data-val="C" title="Clear last">C</button>
+      <button class="key small" data-val="sin(">sin</button>
+      <button class="key small" data-val="cos(">cos</button>
+      <button class="key small" data-val="tan(">tan</button>
+
+      <button class="key small" data-val="log(">log</button>
+      <button class="key small" data-val="sqrt(">√</button>
+      <button class="key small" data-val="^">^</button>
+      <button class="key small" data-val="(">(</button>
+
+      <button class="key small" data-val=")">)</button>
+      <button class="key small" data-val="PI">π</button>
+      <button class="key small" data-val="E">e</button>
+      <button class="key clear small" data-val="AC">AC</button>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: Converter card -->
+  <div class="card side" id="convTab" style="display:none">
+    <h3 style="margin-top:0">Converter</h3>
+
+    <div class="converter">
+      <!-- Currency (static rates) -->
+      <div>
+        <label style="display:block;margin-bottom:6px;color:var(--muted)">Currency (Static rates)</label>
+        <div class="conv-row">
+          <input id="curVal" type="number" placeholder="Amount" />
+          <select id="curFrom">
+            <option value="INR">INR</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+          </select>
+          <select id="curTo">
+            <option value="USD">USD</option>
+            <option value="INR">INR</option>
+            <option value="EUR">EUR</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="curBtn" class="key small" style="flex:1">Convert</button>
+          <button id="swapCur" class="key small" style="width:56px">⇄</button>
+        </div>
+        <div id="curOut" style="margin-top:8px;color:var(--muted)">Rates are static (offline).</div>
+      </div>
+
+      <!-- Length -->
+      <div>
+        <label style="display:block;margin-bottom:6px;color:var(--muted)">Length</label>
+        <div class="conv-row">
+          <input id="lenVal" type="number" placeholder="Value" />
+          <select id="lenFrom">
+            <option value="m">m</option><option value="cm">cm</option><option value="km">km</option><option value="ft">ft</option>
+          </select>
+          <select id="lenTo">
+            <option value="cm">cm</option><option value="m">m</option><option value="km">km</option><option value="ft">ft</option>
+          </select>
+        </div>
+        <button id="lenBtn" class="key small" style="margin-top:8px">Convert</button>
+        <div id="lenOut" style="color:var(--muted);margin-top:6px"></div>
+      </div>
+
+      <!-- Weight -->
+      <div>
+        <label style="display:block;margin-bottom:6px;color:var(--muted)">Weight</label>
+        <div class="conv-row">
+          <input id="wtVal" type="number" placeholder="Value" />
+          <select id="wtFrom"><option value="kg">kg</option><option value="g">g</option><option value="lb">lb</option></select>
+          <select id="wtTo"><option value="g">g</option><option value="kg">kg</option><option value="lb">lb</option></select>
+        </div>
+        <button id="wtBtn" class="key small" style="margin-top:8px">Convert</button>
+        <div id="wtOut" style="color:var(--muted);margin-top:6px"></div>
+      </div>
+
+      <!-- Temperature -->
+      <div>
+        <label style="display:block;margin-bottom:6px;color:var(--muted)">Temperature</label>
+        <div class="conv-row">
+          <input id="tmpVal" type="number" placeholder="Value" />
+          <select id="tmpFrom"><option value="C">°C</option><option value="F">°F</option><option value="K">K</option></select>
+          <select id="tmpTo"><option value="F">°F</option><option value="C">°C</option><option value="K">K</option></select>
+        </div>
+        <button id="tmpBtn" class="key small" style="margin-top:8px">Convert</button>
+        <div id="tmpOut" style="color:var(--muted);margin-top:6px"></div>
+      </div>
+
+      <!-- EMI -->
+      <div>
+        <label style="display:block;margin-bottom:6px;color:var(--muted)">EMI Calculator</label>
+        <div class="conv-row">
+          <input id="loanP" type="number" placeholder="Principal" />
+          <input id="loanR" type="number" placeholder="Annual % (e.g. 8.5)" />
+          <input id="loanN" type="number" placeholder="Months" />
+        </div>
+        <button id="emiBtn" class="key small" style="margin-top:8px">Calculate</button>
+        <div id="emiOut" style="color:var(--muted);margin-top:6px"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>  
+</body>
+</html>

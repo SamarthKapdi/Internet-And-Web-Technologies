@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyperlink States</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        p {
+            font-size: 1.1em;
+        }
+
+        /* Style for an unvisited link */
+        a:link {
+            color: #0000FF; /* Blue */
+            text-decoration: none;
+        }
+
+        /* Style for a visited link */
+        a:visited {
+            color: #800080; /* Purple */
+            text-decoration: none;
+        }
+
+        /* Style for a link when the mouse is over it */
+        a:hover {
+            color: #FF0000; /* Red */
+            text-decoration: underline;
+        }
+
+        /* Style for a link when it is being clicked */
+        a:active {
+            color: #FFA500; /* Orange */
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Demonstrating Hyperlink States</h1>
+
+    <p>
+        <strong>Unvisited Link:</strong> This is a link to a page you likely haven't visited yet. It will appear in the default link color (blue in this case).
+        <br>
+        <a href="https://www.example.com/unvisited-page-for-demo">This is an Unvisited Hyperlink</a>
+    </p>
+
+    <p>
+        <strong>Visited Link:</strong> After you click a link, it becomes a visited link and changes color (to purple in this case). Click the link below, and then observe its color change.
+        <br>
+        <a href="#visited">This is a Visited Hyperlink (Click me)</a>
+    </p>
+
+    <p>
+        <strong>Active Link:</strong> An active link is one that is currently being clicked. To see the active state (orange in this case), click and hold your mouse button down on the link below.
+        <br>
+        <a href="#active">This is an Active Hyperlink (Click and hold me)</a>
+    </p>
+
+</body>
+</html>
+<p>
+    <a href="#" style="color: red;">Red Link</a><br>
+    <a href="#" style="color: blue;">Blue Link</a><br>
+    <a href="#" style="color: yellow;">Yellow Link</a><br>
+</p>
