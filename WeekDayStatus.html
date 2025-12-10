@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script type="text/JavaScript">
+      function showDayMessage() {
+        var theDay = parseInt(document.getElementById('dayInput').value);
+        var message = "";
+        if (isNaN(theDay) || theDay < 0 || theDay > 6) {
+          message = "Please enter a valid day number (0-6).";
+        } else {
+          switch (theDay) {
+            case 5:
+              message = "Finally Friday";
+              break;
+            case 6:
+              message = "Super Saturday";
+              break;
+            case 0:
+              message = "Sleepy Sunday";
+              break;
+            default:
+              message = "I am looking forward to this Weekend";
+          }
+          message = `Day: ${theDay} - ${message}`;
+        }
+        document.getElementById('result').textContent = message;
+      }
+    </script>
+  </head>
+  <body>
+    <div style="margin: 2em">
+      <label for="dayInput" style="font-size: 1.1em"
+        >Enter day number (0-6):
+      </label>
+      <input
+        type="number"
+        id="dayInput"
+        min="0"
+        max="6"
+        style="width: 60px; font-size: 1em"
+      />
+      <button
+        onclick="showDayMessage()"
+        style="
+          font-size: 1em;
+          color: #fff;
+          background: #4a90e2;
+          border: none;
+          border-radius: 4px;
+          padding: 6px 16px;
+          cursor: pointer;
+        "
+      >
+        Show Message
+      </button>
+    </div>
+    <div
+      id="result"
+      style="font-size: 1.5em; margin: 2em; color: #4a90e2"
+    ></div>
+  </body>
+</html>

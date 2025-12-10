@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Form</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        max-width: 600px;
+        margin: auto;
+      }
+      input,
+      textarea {
+        display: block;
+        width: 100%;
+        margin: 5px 0;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+      small {
+        color: red;
+        display: block;
+        margin-bottom: 10px;
+      }
+      button {
+        padding: 10px 20px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Registration</h2>
+    <form id="f">
+      <label>Name *</label><input id="nm" /><small id="enm"></small>
+      <label>Address *</label><textarea id="ad"></textarea
+      ><small id="ead"></small> <label>Email *</label
+      ><input id="em" type="email" /><small id="eem"></small>
+      <label>Confirm Email *</label><input id="ce" type="email" /><small
+        id="ece"
+      ></small>
+      <label>Phone (10 digits) *</label><input id="ph" /><small
+        id="eph"
+      ></small>
+      <label>Website</label><input id="wb" /><small id="ewb"></small>
+      <label>Occupation</label><input id="oc" /> <label>Password *</label
+      ><input id="pw" type="password" /><small id="epw"></small>
+      <label>Repeat Password *</label><input id="rp" type="password" /><small
+        id="erp"
+      ></small>
+      <button>Submit</button> <button type="reset">Reset</button>
+      <div id="msg" style="margin-top: 10px; font-weight: bold"></div>
+    </form>
+    <script>
+      f.onsubmit = (e) => {
+        e.preventDefault();
+        let g = (i) => document.getElementById(i).value.trim();
+        let err = (i, m) => (document.getElementById("e" + i).innerText = m);
+        let k = 1;
+        ["nm", "ad", "em", "ce", "ph", "wb", "pw", "rp"].forEach((i) =>
+          err(i, "")
+        );
+
+        let n = g("nm"),
+          a = g("ad"),
+          m = g("em"),
+          c = g("ce"),
+          p = g("ph"),
+          w = g("wb"),
+          x = g("pw"),
+          r = g("rp");
+
+        if (!n || n.length > 15) {
+          err("nm", "Required, max 15 chars");
+          k = 0;
+        }
+        if (!a || a.length > 50) {
+          err("ad", "Required, max 50 chars");
+          k = 0;
+        }
+        if (!/^\S+@\S+\.\S+$/.test(m)) {
+          err("em", "Invalid email");
+          k = 0;
+        }
+        if (m !== c) {
+          err("ce", "Emails do not match");
+          k = 0;
+        }
+        if (!/^\d{10}$/.test(p)) {
+          err("ph", "Must be 10 digits");
+          k = 0;
+        }
+        if (w) {
+          try {
+            new URL(w);
+          } catch {
+            err("wb", "Invalid URL");
+            k = 0;
+          }
+        }
+        if (
+          !/(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}/.test(x)
+        ) {
+          err("pw", "Min 8 chars, 1 Upper, 1 Lower, 1 Num, 1 Special");
+          k = 0;
+        }
+        if (x !== r) {
+          err("rp", "Passwords do not match");
+          k = 0;
+        }
+
+        msg.innerText = k ? "Form submitted successfully" : "Please fix errors";
+        msg.className = k ? "success" : "error";
+        msg.style.color = k ? "green" : "red";
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Event Listeners Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --panel: #442ac7;
+        --border: #1f2937;
+        --accent: #3b82f6;
+        --ok: #22c55e;
+        --warn: #f59e0b;
+        --err: #4d1fa1;
+        --muted: #94a3b8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        color: #e5e7eb;
+        background: #0b1220;
+      }
+      header {
+        padding: 16px 20px;
+        position: sticky;
+        top: 0;
+        background: rgba(19, 87, 223, 0.8);
+        border-bottom: 1px solid var(--border);
+      }
+      main {
+        padding: 20px;
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px;
+        min-height: 140px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .target {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px dashed #df8fd7;
+        background: #0b1327;
+        user-select: none;
+        cursor: default;
+        transition: 0.15s;
+        padding: 12px;
+        text-align: center;
+        color: #c7d57e;
+      }
+      .target.active {
+        border-color: var(--accent);
+        background: rgba(13, 87, 206, 0.12);
+      }
+      .target.ok {
+        border-color: var(--ok);
+        background: rgba(34, 197, 94, 0.12);
+      }
+      .target.warn {
+        border-color: var(--warn);
+        background: rgba(245, 158, 11, 0.12);
+      }
+      button {
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #111827;
+        color: #b9c5de;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #d6c2b6;
+        transform: translateY(-1px);
+      }
+      small.muted {
+        color: var(--muted);
+      }
+      ul#log {
+        list-style: none;
+        margin: 0;
+        padding: 8px;
+        max-height: 160px;
+        overflow: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+      ul#log li {
+        padding: 4px 6px;
+        border-bottom: 1px dashed var(--border);
+        white-space: nowrap;
+      }
+      .row-span-2 {
+        grid-row: span 2;
+      }
+      input,
+      select {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #334155;
+        background: #181e2e;
+        color: #e5e7eb;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>JavaScript Event Listeners</strong>
+    </header>
+
+    <main>
+      <section class="card">
+        <div>
+          <h3>Click</h3>
+          <small class="muted"
+            >Single click shows an alert and logs the event.</small
+          >
+        </div>
+        <div id="clickTarget" class="target">Click me</div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h3>Double Click</h3>
+          <small class="muted">Double-click toggles highlight.</small>
+        </div>
+        <div id="dblTarget" class="target">Double-click me</div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h3>Right Click</h3>
+          <small class="muted">Right-click shows a custom handler.</small>
+        </div>
+        <div id="ctxTarget" class="target">Right-click on me</div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h3>Hover</h3>
+          <small class="muted"
+            >Mouse enter/leave changes styles. Move to log coordinates.</small
+          >
+        </div>
+        <div id="hoverTarget" class="target">Hover over me</div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h3>Keyboard</h3>
+          <small class="muted"
+            >Focus/blur and keydown/keyup/input on the field.</small
+          >
+        </div>
+        <input id="keyInput" placeholder="Type here" />
+        <div class="target" id="keyDisplay">Last key: none</div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h3>Change</h3>
+          <small class="muted">Change event on a select.</small>
+        </div>
+        <select id="select">
+          <option value="">Choose one…</option>
+          <option value="alpha">Alpha</option>
+          <option value="beta">Beta</option>
+          <option value="gamma">Gamma</option>
+        </select>
+        <div id="selectMsg" class="target">Nothing selected</div>
+      </section>
+
+      <section class="card row-span-2">
+        <div>
+          <h3>Form Submit</h3>
+          <small class="muted">Submit is prevented; data is logged.</small>
+        </div>
+        <form id="demoForm">
+          <input
+            name="name"
+            placeholder="Your name"
+            required
+            style="width: 100%; margin-bottom: 8px"
+          />
+          <button type="submit">Submit</button>
+        </form>
+        <div id="formResult" class="target">No submission yet</div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h3>Wheel</h3>
+          <small class="muted">Use mouse wheel to resize the box.</small>
+        </div>
+        <div id="wheelTarget" class="target" style="height: 120px">
+          Scroll wheel over me
+        </div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h3>Window</h3>
+          <small class="muted">Resize and scroll events.</small>
+        </div>
+        <div id="windowInfo" class="target">Resize or scroll the page</div>
+      </section>
+
+      <section class="card row-span-2">
+        <div>
+          <h3>Event Log</h3>
+          <small class="muted">Recent events</small>
+        </div>
+        <ul id="log"></ul>
+        <button id="clearLog">Clear log</button>
+      </section>
+    </main>
+
+    <script>
+      // Logger utility
+      const logList = document.getElementById("log");
+      function log(msg) {
+        const li = document.createElement("li");
+        li.textContent = "[" + new Date().toLocaleTimeString() + "] " + msg;
+        logList.prepend(li);
+        while (logList.children.length > 50)
+          logList.removeChild(logList.lastChild);
+      }
+      document.getElementById("clearLog").addEventListener("click", () => {
+        logList.innerHTML = "";
+        log("log cleared");
+      });
+
+      // Click -> alert
+      const clickTarget = document.getElementById("clickTarget");
+      clickTarget.addEventListener("click", () => {
+        alert("Clicked!");
+        clickTarget.classList.add("ok");
+        setTimeout(() => clickTarget.classList.remove("ok"), 400);
+        log("clickTarget: click");
+      });
+
+      // Double click
+      const dblTarget = document.getElementById("dblTarget");
+      dblTarget.addEventListener("dblclick", () => {
+        dblTarget.classList.toggle("active");
+        log("dblTarget: dblclick");
+      });
+
+      // Right click (contextmenu)
+      const ctxTarget = document.getElementById("ctxTarget");
+      ctxTarget.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        ctxTarget.classList.add("warn");
+        ctxTarget.textContent = "Right-click detected";
+        setTimeout(() => {
+          ctxTarget.textContent = "Right-click on me";
+          ctxTarget.classList.remove("warn");
+        }, 800);
+        log("ctxTarget: contextmenu (right-click)");
+      });
+
+      // Hover (mouseenter/leave + mousemove)
+      const hoverTarget = document.getElementById("hoverTarget");
+      hoverTarget.addEventListener("mouseenter", () => {
+        hoverTarget.classList.add("active");
+        hoverTarget.style.color = "black";
+        log("hoverTarget: mouseenter");
+      });
+      hoverTarget.addEventListener("mouseleave", () => {
+        hoverTarget.classList.remove("active");
+        hoverTarget.style.color = "#b9c5de";
+        log("hoverTarget: mouseleave");
+      });
+      let lastMove = 0;
+      hoverTarget.addEventListener("mousemove", (e) => {
+        const now = performance.now();
+        if (now - lastMove > 120) {
+          lastMove = now;
+          log("hoverTarget: mousemove (" + e.offsetX + "," + e.offsetY + ")");
+        }
+      });
+
+      // Keyboard: focus/blur, keydown/keyup/input
+      const keyInput = document.getElementById("keyInput");
+      const keyDisplay = document.getElementById("keyDisplay");
+      keyInput.addEventListener("focus", () => {
+        keyDisplay.classList.add("active");
+        log("keyInput: focus");
+      });
+      keyInput.addEventListener("blur", () => {
+        keyDisplay.classList.remove("active");
+        log("keyInput: blur");
+      });
+      keyInput.addEventListener("keydown", (e) => {
+        keyDisplay.textContent =
+          "Last key: " + e.key + " (code: " + e.code + ")";
+        keyDisplay.classList.add("ok");
+        setTimeout(() => keyDisplay.classList.remove("ok"), 200);
+        log('keyInput: keydown "' + e.key + '"');
+      });
+      keyInput.addEventListener("keyup", (e) =>
+        log('keyInput: keyup "' + e.key + '"')
+      );
+      keyInput.addEventListener("input", (e) =>
+        log('keyInput: input value="' + e.target.value + '"')
+      );
+
+      // Change (select)
+      const select = document.getElementById("select");
+      const selectMsg = document.getElementById("selectMsg");
+      select.addEventListener("change", (e) => {
+        const v = e.target.value || "none";
+        selectMsg.textContent = "Selected: " + v;
+        selectMsg.classList.add("ok");
+        setTimeout(() => selectMsg.classList.remove("ok"), 300);
+        log("select: change -> " + v);
+      });
+
+      // Form submit
+      const form = document.getElementById("demoForm");
+      const formResult = document.getElementById("formResult");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        formResult.textContent = "Submitted: " + JSON.stringify(data);
+        formResult.classList.add("active");
+        setTimeout(() => formResult.classList.remove("active"), 600);
+        log("form: submit " + JSON.stringify(data));
+      });
+
+      // Wheel
+      const wheelTarget = document.getElementById("wheelTarget");
+      let scale = 1;
+      wheelTarget.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          const delta = Math.sign(e.deltaY) * -0.1;
+          scale = Math.min(1.6, Math.max(0.6, scale + delta));
+          wheelTarget.style.transform = "scale(" + scale.toFixed(2) + ")";
+          log("wheelTarget: wheel scale=" + scale.toFixed(2));
+        },
+        { passive: false }
+      );
+
+      // Window: resize and scroll
+      const windowInfo = document.getElementById("windowInfo");
+      function updateWindowInfo() {
+        windowInfo.textContent =
+          "Size: " +
+          window.innerWidth +
+          "x" +
+          window.innerHeight +
+          " | ScrollY: " +
+          Math.round(window.scrollY);
+      }
+      window.addEventListener("resize", () => {
+        updateWindowInfo();
+        log("window: resize");
+      });
+      window.addEventListener("scroll", () => {
+        updateWindowInfo();
+        if (!window._scrollTick) {
+          window._scrollTick = true;
+          requestAnimationFrame(() => {
+            log("window: scroll");
+            window._scrollTick = false;
+          });
+        }
+      });
+      updateWindowInfo();
+
+      // Clipboard (optional)
+      document.addEventListener("copy", () => log("document: copy"));
+      document.addEventListener("cut", () => log("document: cut"));
+      document.addEventListener("paste", () => log("document: paste"));
+    </script>
+  </body>
+</html>
+<style>
+  /* Color each dropdown option */
+  #select option {
+    color: #0b1220;
+  }
+  #select option[value=""] {
+    background: #0b1327;
+    color: #94a3b8;
+  }
+  #select option[value="alpha"] {
+    background: #3b82f6;
+  }
+  #select option[value="beta"] {
+    background: #22c55e;
+  }
+  #select option[value="gamma"] {
+    background: #f59e0b;
+  }
+</style>
+
+<script>
+  // Reflect the chosen option color on the select and message box
+  (function () {
+    const el = document.getElementById("select");
+    const msg = document.getElementById("selectMsg");
+    const colors = {
+      "": "#0b1327",
+      alpha: "#3b82f6",
+      beta: "#22c55e",
+      gamma: "#f59e0b",
+    };
+
+    // Improve dropdown option readability
+    [...el.options].forEach((opt) => {
+      const c = colors[opt.value] || "#0b1327";
+      opt.style.backgroundColor = c;
+      opt.style.color = opt.value ? "#0b1220" : "#94a3b8";
+    });
+
+    function paint() {
+      const v = el.value;
+      const c = colors[v] || "#0b1327";
+      el.style.backgroundColor = c;
+      el.style.borderColor = v ? c : "#334155";
+      el.style.color = v ? "#0b1220" : "#e5e7eb";
+      msg.style.borderColor = v ? c : "#334155";
+    }
+
+    el.addEventListener("change", paint);
+    paint();
+  })();
+</script>
